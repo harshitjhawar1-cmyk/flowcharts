@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loyalty Program Communication Plan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #0a0a0f;
+            --bg-card: #12121a;
+            --accent-coral: #ff6b5b;
+            --accent-mint: #4ecdc4;
+            --accent-gold: #ffd93d;
+            --accent-lavender: #a78bfa;
+            --text-primary: #f8f8f8;
+            --text-muted: #8a8a9a;
+            --connector: #2a2a3a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg-deep);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Noise texture overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 60px 40px;
+            position: relative;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 80px;
+            position: relative;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, var(--accent-coral) 0%, transparent 70%);
+            opacity: 0.15;
+            filter: blur(60px);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translateX(-50%) scale(1); opacity: 0.15; }
+            50% { transform: translateX(-50%) scale(1.2); opacity: 0.25; }
+        }
+
+        .header h1 {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent-coral) 50%, var(--accent-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeUp 0.8s ease-out;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            font-weight: 300;
+            animation: fadeUp 0.8s ease-out 0.1s backwards;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Flowchart Layout */
+        .flowchart {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0;
+            position: relative;
+        }
+
+        /* Phase Labels */
+        .phase {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            width: 100%;
+            max-width: 1000px;
+            margin-bottom: 20px;
+        }
+
+        .phase-label {
+            font-family: 'Syne', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            padding: 12px 8px;
+            border-left: 2px solid var(--connector);
+            min-width: 40px;
+        }
+
+        .phase-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Node Styles */
+        .node {
+            position: relative;
+            padding: 28px 36px;
+            border-radius: 16px;
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            animation: nodeAppear 0.6s ease-out backwards;
+        }
+
+        .node:hover {
+            transform: translateY(-4px);
+            border-color: rgba(255, 255, 255, 0.12);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .node-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 1.5rem;
+        }
+
+        .node-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .node-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+            max-width: 200px;
+        }
+
+        /* Node color variants */
+        .node--coral .node-icon {
+            background: linear-gradient(135deg, var(--accent-coral), #ff8a7a);
+            box-shadow: 0 8px 24px rgba(255, 107, 91, 0.3);
+        }
+        .node--coral { border-top: 3px solid var(--accent-coral); }
+
+        .node--mint .node-icon {
+            background: linear-gradient(135deg, var(--accent-mint), #6ee7de);
+            box-shadow: 0 8px 24px rgba(78, 205, 196, 0.3);
+        }
+        .node--mint { border-top: 3px solid var(--accent-mint); }
+
+        .node--gold .node-icon {
+            background: linear-gradient(135deg, var(--accent-gold), #ffe566);
+            box-shadow: 0 8px 24px rgba(255, 217, 61, 0.3);
+        }
+        .node--gold { border-top: 3px solid var(--accent-gold); }
+
+        .node--lavender .node-icon {
+            background: linear-gradient(135deg, var(--accent-lavender), #c4b5fd);
+            box-shadow: 0 8px 24px rgba(167, 139, 250, 0.3);
+        }
+        .node--lavender { border-top: 3px solid var(--accent-lavender); }
+
+        /* Start/End nodes */
+        .node--start, .node--end {
+            background: linear-gradient(135deg, var(--accent-coral), #ff8a7a);
+            border: none;
+            padding: 20px 40px;
+            border-radius: 50px;
+        }
+
+        .node--start .node-title, .node--end .node-title {
+            margin: 0;
+            font-size: 1rem;
+            color: var(--bg-deep);
+        }
+
+        .node--end {
+            background: linear-gradient(135deg, var(--accent-mint), #6ee7de);
+        }
+
+        /* Decision diamond */
+        .node--decision {
+            background: transparent;
+            border: none;
+            padding: 0;
+        }
+
+        .diamond {
+            width: 140px;
+            height: 140px;
+            background: var(--bg-card);
+            border: 2px solid var(--accent-gold);
+            transform: rotate(45deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px auto;
+            transition: all 0.4s ease;
+        }
+
+        .diamond:hover {
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 40px rgba(255, 217, 61, 0.2);
+        }
+
+        .diamond-content {
+            transform: rotate(-45deg);
+            text-align: center;
+            padding: 10px;
+        }
+
+        .diamond-content .node-title {
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        /* Connectors */
+        .connector {
+            width: 2px;
+            height: 50px;
+            background: linear-gradient(to bottom, var(--connector), transparent);
+            position: relative;
+        }
+
+        .connector::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 6px solid transparent;
+            border-right: 6px solid transparent;
+            border-top: 8px solid var(--connector);
+        }
+
+        .connector--animated {
+            background: linear-gradient(to bottom, var(--accent-coral), transparent);
+            animation: flowDown 2s ease-in-out infinite;
+        }
+
+        @keyframes flowDown {
+            0% { opacity: 0.3; }
+            50% { opacity: 1; }
+            100% { opacity: 0.3; }
+        }
+
+        /* Branch container */
+        .branch-container {
+            display: flex;
+            gap: 60px;
+            position: relative;
+            padding-top: 30px;
+        }
+
+        .branch-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 140px);
+            height: 2px;
+            background: var(--connector);
+        }
+
+        .branch {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .branch-label {
+            font-family: 'Syne', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+            margin-bottom: 20px;
+            padding: 6px 14px;
+            background: rgba(255, 217, 61, 0.1);
+            border-radius: 20px;
+        }
+
+        /* Horizontal flow */
+        .horizontal-flow {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .h-connector {
+            width: 40px;
+            height: 2px;
+            background: var(--connector);
+            position: relative;
+        }
+
+        .h-connector::after {
+            content: '';
+            position: absolute;
+            right: -6px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 0;
+            height: 0;
+            border-top: 5px solid transparent;
+            border-bottom: 5px solid transparent;
+            border-left: 7px solid var(--connector);
+        }
+
+        /* Communication Cards */
+        .comm-card {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 20px;
+            background: var(--bg-card);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transition: all 0.3s ease;
+        }
+
+        .comm-card:hover {
+            border-color: rgba(255, 255, 255, 0.12);
+            transform: translateX(4px);
+        }
+
+        .comm-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .comm-icon--email { background: rgba(255, 107, 91, 0.2); }
+        .comm-icon--sms { background: rgba(78, 205, 196, 0.2); }
+        .comm-icon--push { background: rgba(167, 139, 250, 0.2); }
+        .comm-icon--app { background: rgba(255, 217, 61, 0.2); }
+
+        .comm-info h4 {
+            font-family: 'Syne', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .comm-info p {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* Timeline section */
+        .timeline-section {
+            margin-top: 60px;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .timeline-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .timeline-header h2 {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            padding: 0 20px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 24px;
+            left: 60px;
+            right: 60px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-coral), var(--accent-mint), var(--accent-lavender), var(--accent-gold));
+        }
+
+        .timeline-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .timeline-dot {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            border: 3px solid;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            margin-bottom: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover .timeline-dot {
+            transform: scale(1.1);
+        }
+
+        .timeline-item:nth-child(1) .timeline-dot { border-color: var(--accent-coral); }
+        .timeline-item:nth-child(2) .timeline-dot { border-color: var(--accent-mint); }
+        .timeline-item:nth-child(3) .timeline-dot { border-color: var(--accent-lavender); }
+        .timeline-item:nth-child(4) .timeline-dot { border-color: var(--accent-gold); }
+
+        .timeline-label {
+            font-family: 'Syne', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .timeline-time {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+        }
+
+        /* Loop indicator */
+        .loop-indicator {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 40px;
+            padding: 16px 24px;
+            background: rgba(167, 139, 250, 0.1);
+            border: 1px dashed var(--accent-lavender);
+            border-radius: 12px;
+        }
+
+        .loop-icon {
+            font-size: 1.5rem;
+            animation: rotate 4s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .loop-text {
+            font-size: 0.85rem;
+            color: var(--accent-lavender);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 20px;
+            }
+
+            .branch-container {
+                flex-direction: column;
+                gap: 30px;
+            }
+
+            .branch-container::before {
+                display: none;
+            }
+
+            .timeline {
+                flex-wrap: wrap;
+                gap: 30px;
+                justify-content: center;
+            }
+
+            .timeline::before {
+                display: none;
+            }
+
+            .phase {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .phase-label {
+                writing-mode: horizontal-tb;
+                transform: none;
+                border-left: none;
+                border-bottom: 2px solid var(--connector);
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        /* Staggered animations */
+        .node:nth-child(1) { animation-delay: 0.1s; }
+        .node:nth-child(2) { animation-delay: 0.2s; }
+        .node:nth-child(3) { animation-delay: 0.3s; }
+        .node:nth-child(4) { animation-delay: 0.4s; }
+
+        @keyframes nodeAppear {
+            from {
+                opacity: 0;
+                transform: translateY(20px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Loyalty Program Communication Plan</h1>
+            <p>Customer journey from signup through ongoing engagement</p>
+        </header>
+
+        <div class="flowchart">
+            <!-- Phase 1: Acquisition -->
+            <div class="phase">
+                <div class="phase-label">Acquisition</div>
+                <div class="phase-content">
+                    <div class="node node--start">
+                        <h3 class="node-title">Customer Signs Up</h3>
+                    </div>
+                    <div class="connector connector--animated"></div>
+                    <div class="node node--coral">
+                        <div class="node-icon">📧</div>
+                        <h3 class="node-title">Welcome Email</h3>
+                        <p class="node-desc">Immediate confirmation with program benefits & quick-start guide</p>
+                    </div>
+                    <div class="connector"></div>
+                    <div class="node node--mint">
+                        <div class="node-icon">🎁</div>
+                        <h3 class="node-title">Signup Bonus</h3>
+                        <p class="node-desc">Award initial points + first purchase incentive</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="connector"></div>
+
+            <!-- Phase 2: Onboarding -->
+            <div class="phase">
+                <div class="phase-label">Onboarding</div>
+                <div class="phase-content">
+                    <div class="node node--decision">
+                        <div class="diamond">
+                            <div class="diamond-content">
+                                <h3 class="node-title">First Purchase?</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="branch-container">
+                        <div class="branch">
+                            <span class="branch-label">Yes</span>
+                            <div class="node node--gold">
+                                <div class="node-icon">🎉</div>
+                                <h3 class="node-title">Thank You + Points</h3>
+                                <p class="node-desc">Celebrate first purchase, show points earned</p>
+                            </div>
+                        </div>
+                        <div class="branch">
+                            <span class="branch-label">No (7 days)</span>
+                            <div class="node node--lavender">
+                                <div class="node-icon">💌</div>
+                                <h3 class="node-title">Nurture Sequence</h3>
+                                <p class="node-desc">Reminder email with exclusive offer to activate</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="connector"></div>
+
+            <!-- Phase 3: Engagement -->
+            <div class="phase">
+                <div class="phase-label">Engagement</div>
+                <div class="phase-content">
+                    <div class="node node--coral">
+                        <div class="node-icon">📊</div>
+                        <h3 class="node-title">Activity Tracking</h3>
+                        <p class="node-desc">Monitor purchases, points balance, and engagement level</p>
+                    </div>
+                    <div class="connector"></div>
+
+                    <div class="horizontal-flow">
+                        <div class="comm-card">
+                            <div class="comm-icon comm-icon--email">📧</div>
+                            <div class="comm-info">
+                                <h4>Monthly Statement</h4>
+                                <p>Points summary & personalized offers</p>
+                            </div>
+                        </div>
+                        <div class="h-connector"></div>
+                        <div class="comm-card">
+                            <div class="comm-icon comm-icon--push">🔔</div>
+                            <div class="comm-info">
+                                <h4>Push Notifications</h4>
+                                <p>Flash sales & bonus point events</p>
+                            </div>
+                        </div>
+                        <div class="h-connector"></div>
+                        <div class="comm-card">
+                            <div class="comm-icon comm-icon--sms">💬</div>
+                            <div class="comm-info">
+                                <h4>SMS Alerts</h4>
+                                <p>Reward reminders & expiry notices</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="connector"></div>
+
+            <!-- Phase 4: Reward -->
+            <div class="phase">
+                <div class="phase-label">Reward</div>
+                <div class="phase-content">
+                    <div class="node node--decision">
+                        <div class="diamond">
+                            <div class="diamond-content">
+                                <h3 class="node-title">Reward Ready?</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="branch-container">
+                        <div class="branch">
+                            <span class="branch-label">Yes</span>
+                            <div class="node node--mint">
+                                <div class="node-icon">🏆</div>
+                                <h3 class="node-title">Redemption Alert</h3>
+                                <p class="node-desc">Notify of available rewards & easy redemption</p>
+                            </div>
+                            <div class="connector"></div>
+                            <div class="node node--gold">
+                                <div class="node-icon">⭐</div>
+                                <h3 class="node-title">Post-Redemption</h3>
+                                <p class="node-desc">Thank you + next reward preview</p>
+                            </div>
+                        </div>
+                        <div class="branch">
+                            <span class="branch-label">Almost There</span>
+                            <div class="node node--lavender">
+                                <div class="node-icon">🎯</div>
+                                <h3 class="node-title">Progress Update</h3>
+                                <p class="node-desc">Show progress to next reward + accelerator offer</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="connector"></div>
+
+            <!-- Phase 5: Retention -->
+            <div class="phase">
+                <div class="phase-label">Retention</div>
+                <div class="phase-content">
+                    <div class="node node--decision">
+                        <div class="diamond">
+                            <div class="diamond-content">
+                                <h3 class="node-title">Still Active?</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="branch-container">
+                        <div class="branch">
+                            <span class="branch-label">Active</span>
+                            <div class="node node--coral">
+                                <div class="node-icon">💎</div>
+                                <h3 class="node-title">VIP Moments</h3>
+                                <p class="node-desc">Birthday rewards, anniversaries, exclusive access</p>
+                            </div>
+                        </div>
+                        <div class="branch">
+                            <span class="branch-label">30+ Days Inactive</span>
+                            <div class="node node--lavender">
+                                <div class="node-icon">💜</div>
+                                <h3 class="node-title">Win-Back Campaign</h3>
+                                <p class="node-desc">We miss you + bonus points to return</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="loop-indicator">
+                        <span class="loop-icon">🔄</span>
+                        <span class="loop-text">Continuous engagement loop — return to Activity Tracking</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Communication Timeline -->
+            <div class="timeline-section">
+                <div class="timeline-header">
+                    <h2>Communication Cadence</h2>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Touchpoint frequency throughout the customer lifecycle</p>
+                </div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot">🚀</div>
+                        <span class="timeline-label">Day 0</span>
+                        <span class="timeline-time">Welcome + Bonus</span>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot">📬</div>
+                        <span class="timeline-label">Week 1</span>
+                        <span class="timeline-time">Activation Nudge</span>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot">📊</div>
+                        <span class="timeline-label">Monthly</span>
+                        <span class="timeline-time">Points Statement</span>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot">🎂</div>
+                        <span class="timeline-label">Special</span>
+                        <span class="timeline-time">Milestone Events</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
